@@ -1,0 +1,118 @@
+.item-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.item {
+  border: 1px solid #ccc;
+  padding: 15px;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  height: 350px; /* Фиксированная высота для выравнивания */
+}
+
+.item-image {
+  flex: 0 0 auto;
+  margin-bottom: 15px;
+}
+
+.item-image img {
+  width: 100%;
+  height: 180px; /* Немного уменьшим высоту изображения */
+  object-fit: cover;
+  display: block;
+}
+
+.item-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.item-title {
+  font-size: 14px;
+  line-height: 1.4;
+  color: #333;
+  margin-bottom: 10px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  min-height: 40px; /* Фиксированная высота для названия */
+}
+
+.item-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.item-price {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  margin: 0;
+}
+
+.item-quantity {
+  font-size: 12px;
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.levelLow {
+  color: #ff0000;
+  background-color: #ffe6e6;
+}
+
+.levelMedium {
+  color: #ff9900;
+  background-color: #fff0e6;
+}
+
+.levelHigh {
+  color: #00a046;
+  background-color: #e6f7ec;
+}
+
+.no-items {
+  text-align: center;
+  font-size: 18px;
+  color: #666;
+  margin: 40px;
+  grid-column: 1 / -1;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 1200px) {
+  .item-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .item-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .item-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 400px) {
+  .item-list {
+    grid-template-columns: 1fr;
+  }
+}
